@@ -1,447 +1,772 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>F8 - Project 01</title>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="./assets/css/reset.css">
-    <link rel="stylesheet" href="./assets/font/stylesheet.css">
-    <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="stylesheet" href="./assets/css/reset.css" />
+    <link rel="stylesheet" href="./assets/font/stylesheet.css" />
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <link rel="stylesheet" href="./assets/css/responsive.css" />
+    <link rel="stylesheet" href="./assets/css/animations.css" />
 
     <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="57x57" href="./assets/favicon/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="./assets/favicon/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="./assets/favicon/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="./assets/favicon/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="./assets/favicon/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="./assets/favicon/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="./assets/favicon/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="./assets/favicon/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="./assets/favicon/android-icon-192x192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="./assets/favicon/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon/favicon-16x16.png">
-    <link rel="manifest" href="./assets/favicon/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="./assests/favicon/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
-</head>
+    <link
+      rel="apple-touch-icon"
+      sizes="57x57"
+      href="./assets/favicon/apple-icon-57x57.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="60x60"
+      href="./assets/favicon/apple-icon-60x60.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="72x72"
+      href="./assets/favicon/apple-icon-72x72.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="76x76"
+      href="./assets/favicon/apple-icon-76x76.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="114x114"
+      href="./assets/favicon/apple-icon-114x114.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="120x120"
+      href="./assets/favicon/apple-icon-120x120.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="144x144"
+      href="./assets/favicon/apple-icon-144x144.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="152x152"
+      href="./assets/favicon/apple-icon-152x152.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./assets/favicon/apple-icon-180x180.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="./assets/favicon/android-icon-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="96x96"
+      href="./assets/favicon/favicon-96x96.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./assets/favicon/favicon-16x16.png"
+    />
+    <link rel="manifest" href="./assets/favicon/manifest.json" />
+    <meta name="msapplication-TileColor" content="#ffffff" />
+    <meta
+      name="msapplication-TileImage"
+      content="./assests/favicon/ms-icon-144x144.png"
+    />
+    <meta name="theme-color" content="#ffffff" />
+  </head>
 
-<body>
-
+  <body>
     <!-- Fix-header -->
-     <!-- Hello Messi -->
+    <!-- Hello Messi -->
     <header class="fixed-header">
-        <div class="content">
-            <!-- Navbar -->
-            <nav class="navbar">
-                <!-- Logo -->
-                <a href="#">
-                    <img src="./assets/img/besnik-logo.svg" alt="Besnik.">
-                </a>
-                <!-- Navigation -->
-                <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#resources">Resources</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-                <!-- Action -->
-                <div class="actions">
-                    <a href="#!" class="action-link">Sign in</a>
-                    <a href="#!" class="btn actions-btn">Sign up</a>
-                </div>
-            </nav>
-        </div>
+      <div class="content">
+        <!-- Navbar -->
+        <nav class="navbar">
+          <!-- Mobile Menu Toggle -->
+          <button
+            type="button"
+            class="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <!-- Logo -->
+          <a href="#" class="logo-link">
+            <img src="./assets/img/besnik-logo.svg" alt="Besnik." />
+          </a>
+          <!-- Navigation -->
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <!-- Action -->
+          <div class="actions">
+            <a href="#!" class="action-link">Sign in</a>
+            <a href="#!" class="btn actions-btn">Sign up</a>
+          </div>
+        </nav>
+      </div>
     </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="menu-overlay" aria-hidden="true"></div>
+    <aside
+      id="mobile-drawer"
+      class="mobile-drawer"
+      aria-label="Mobile Navigation"
+      aria-hidden="true"
+    >
+      <div class="mobile-drawer__head">
+        <a href="#">
+          <img src="./assets/img/besnik-logo.svg" alt="Besnik." />
+        </a>
+        <button
+          type="button"
+          class="mobile-drawer__close"
+          aria-label="Close navigation menu"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-drawer__nav">
+        <li><a href="#">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="mobile-drawer__actions">
+        <a href="#!" class="action-link">Sign in</a>
+        <a href="#!" class="btn">Sign up</a>
+      </div>
+    </aside>
 
     <!-- Header -->
     <div class="hero-wrap">
-        <div class="content">
-            <!-- Hero -->
-            <div class="hero">
-                <div class="info">
-                    <p class="sub-title">Welcome to Besnik Agency</p>
-                    <h1 class="title">
-                        Discover a place
-                        you'll love to live.
-                    </h1>
-                    <p class="desc">
-                        Get the best real estate deals first,
-                        before they hit the mass market! hot foreclosure deals with one simple search.
-                    </p>
-                    <!-- Call To Action -->
-                    <a href="#!" class="btn hero-cta">More About Us</a>
-                    <!-- Hero-image -->
-                    <img src="./assets/img/hero-img.svg" alt="Discover a place you'll love to live." class="hero-img">
-                </div>
-            </div>
+      <div class="content">
+        <!-- Hero -->
+        <div class="hero">
+          <div class="info">
+            <p class="sub-title">Welcome to Besnik Agency</p>
+            <h1 class="title">Discover a place you'll love to live.</h1>
+            <p class="desc">
+              Get the best real estate deals first, before they hit the mass
+              market! hot foreclosure deals with one simple search.
+            </p>
+            <!-- Call To Action -->
+            <a href="#!" class="btn hero-cta">More About Us</a>
+            <!-- Hero-image -->
+            <img
+              src="./assets/img/hero-img.svg"
+              alt="Discover a place you'll love to live."
+              class="hero-img"
+            />
+          </div>
         </div>
+      </div>
     </div>
 
     <main>
-        <!-- Clients -->
-        <div class="clients">
-            <div class="content">
-                <div class="row">
-                    <!-- Logo -->
-                    <img src="./assets/img/besnik-logo.svg" alt="Besnik.">
-                    <!-- Stars -->
-                    <div class="stars">
-                        <img src="./assets/img/star.svg" alt="Star">
-                        <img src="./assets/img/star.svg" alt="Star">
-                        <img src="./assets/img/star.svg" alt="Star">
-                        <img src="./assets/img/star.svg" alt="Star">
-                        <img src="./assets/img/star.svg" alt="Star">
-                    </div>
-                </div>
-                <div class="row">
-                    <p class="desc">More than 45,000+ companies trust besnik</p>
-                    <p class="desc">5 Star Ratings (2k+ Review)</p>
-                </div>
-                <!-- Images -->
-                 <!-- update -->
-                <div class="images" id="services">
-                    <a href="https://www.meundies.com/" target="_blank">
-                        <img src="./assets/img/me-undies.svg" alt="Me-Undies">
-                    </a>
-                    <a href="https://slack.com/" target="_blank">
-
-                        <img src="./assets/img/slack.svg" alt="Slack">
-                    </a>
-                    <a href="https://www.amazon.com/" target="_blank">
-
-                        <img src="./assets/img/amazon.svg" alt="Amazon">
-                    </a>
-                    <a href="https://woocommerce.com/" target="_blank">
-
-                        <img src="./assets/img/woo-comerce.svg" alt="Woo-Comerce">
-                    </a>
-                    <a href="https://www.sitepoint.com/" target="_blank">
-
-                        <img src="./assets/img/sitepoint.svg" alt="Sitepoint">
-                    </a>
-                </div>
+      <!-- Clients -->
+      <div class="clients">
+        <div class="content">
+          <div class="row" data-reveal>
+            <!-- Logo -->
+            <img src="./assets/img/besnik-logo.svg" alt="Besnik." />
+            <!-- Stars -->
+            <div class="stars">
+              <img src="./assets/img/star.svg" alt="Star" />
+              <img src="./assets/img/star.svg" alt="Star" />
+              <img src="./assets/img/star.svg" alt="Star" />
+              <img src="./assets/img/star.svg" alt="Star" />
+              <img src="./assets/img/star.svg" alt="Star" />
             </div>
+          </div>
+          <div class="row" data-reveal style="--reveal-delay: 80ms">
+            <p class="desc">More than 45,000+ companies trust besnik</p>
+            <p class="desc">5 Star Ratings (2k+ Review)</p>
+          </div>
+          <!-- Images -->
+          <!-- update -->
+          <div class="images" id="services">
+            <a
+              href="https://www.meundies.com/"
+              target="_blank"
+              data-reveal
+              style="--reveal-delay: 60ms"
+            >
+              <img src="./assets/img/me-undies.svg" alt="Me-Undies" />
+            </a>
+            <a
+              href="https://slack.com/"
+              target="_blank"
+              data-reveal
+              style="--reveal-delay: 120ms"
+            >
+              <img src="./assets/img/slack.svg" alt="Slack" />
+            </a>
+            <a
+              href="https://www.amazon.com/"
+              target="_blank"
+              data-reveal
+              style="--reveal-delay: 180ms"
+            >
+              <img src="./assets/img/amazon.svg" alt="Amazon" />
+            </a>
+            <a
+              href="https://woocommerce.com/"
+              target="_blank"
+              data-reveal
+              style="--reveal-delay: 240ms"
+            >
+              <img src="./assets/img/woo-comerce.svg" alt="Woo-Comerce" />
+            </a>
+            <a
+              href="https://www.sitepoint.com/"
+              target="_blank"
+              data-reveal
+              style="--reveal-delay: 300ms"
+            >
+              <img src="./assets/img/sitepoint.svg" alt="Sitepoint" />
+            </a>
+          </div>
         </div>
+      </div>
 
-        <!-- Guides -->
-        <div class="guides">
-            <div class="content">
-                <h2 class="sub-title">How its works?</h2>
-                <p class="desc">
-                    Everything you need to know when you're looking to buy, rent, or sell - all in one
-                    place.
+      <!-- Guides -->
+      <div class="guides">
+        <div class="content">
+          <h2 class="sub-title" data-reveal>How its works?</h2>
+          <p class="desc" data-reveal style="--reveal-delay: 80ms">
+            Everything you need to know when you're looking to buy, rent, or
+            sell - all in one place.
+          </p>
+          <!-- List Guide -->
+          <ul class="list-guide">
+            <li class="guide-item" data-reveal style="--reveal-delay: 80ms">
+              <img
+                src="./assets/img/buyer-icon.svg"
+                alt="Buyer Guides"
+                class="icon"
+              />
+              <h3 class="title">Buyer Guides</h3>
+              <a href="#!" class="link">
+                <span>How to buy</span>
+                <img
+                  src="./assets/img/right-arrow.svg"
+                  alt="Right Arrow"
+                  class="right-arrow"
+                />
+              </a>
+            </li>
+            <li class="guide-item" data-reveal style="--reveal-delay: 180ms">
+              <img
+                src="./assets/img/rent-icon.svg"
+                alt="Renter Guides"
+                class="icon"
+              />
+              <h3 class="title">Renter Guides</h3>
+              <a href="#!" class="link">
+                <span>How to rent</span>
+                <img
+                  src="./assets/img/right-arrow.svg"
+                  alt="Right Arrow"
+                  class="right-arrow"
+                />
+              </a>
+            </li>
+            <li class="guide-item" data-reveal style="--reveal-delay: 280ms">
+              <img
+                src="./assets/img/seller-icon.svg"
+                alt="Seller Guides"
+                class="icon"
+              />
+              <h3 class="title">Seller Guides</h3>
+              <a href="#!" class="link">
+                <span>How to sell</span>
+                <img
+                  src="./assets/img/right-arrow.svg"
+                  alt="Right Arrow"
+                  class="right-arrow"
+                />
+              </a>
+            </li>
+          </ul>
+
+          <!-- Guide CTA -->
+          <div class="guide-cta" data-reveal style="--reveal-delay: 140ms">
+            <a href="#!" class="btn">Sell Full Guidelines</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured -->
+      <div class="featured" id="features">
+        <div class="content">
+          <header data-reveal>
+            <h2 class="sub-title">Featured Properties</h2>
+            <div class="row">
+              <p class="desc">
+                Everything you need to know when you're looking
+              </p>
+              <a href="" class="link">
+                <span>View All Properties</span>
+                <img
+                  src="./assets/img/right-arrow.svg"
+                  alt="Right arrow"
+                  class="arrow"
+              /></a>
+            </div>
+          </header>
+
+          <div class="list">
+            <!-- Featured Item 1 -->
+            <div class="item" data-reveal style="--reveal-delay: 60ms">
+              <a href="#!"
+                ><img
+                  src="./assets/img/niko-apartment.png"
+                  alt="Nikko Apartments"
+                  class="thumb"
+              /></a>
+              <div class="body">
+                <h3 class="title">
+                  <a href="#!" class="line-clamp">Nikko Apartments</a>
+                </h3>
+                <p class="desc line-clamp">
+                  8502 Preston Rd. Inglewood, Maine 98280
                 </p>
-                <!-- List Guide -->
-                <ul class="list-guide">
-                    <li class="guide-item">
-                        <img src="./assets/img/buyer-icon.svg" alt="Buyer Guides" class="icon">
-                        <h3 class="title">Buyer Guides</h3>
-                        <a href="#!" class="link">
-                            <span>How to buy</span>
-                            <img src="./assets/img/right-arrow.svg" alt="Right Arrow" class="right-arrow">
-                        </a>
-                    </li>
-                    <li class="guide-item">
-                        <img src="./assets/img/rent-icon.svg" alt="Renter Guides" class="icon">
-                        <h3 class="title">Renter Guides</h3>
-                        <a href="#!" class="link">
-                            <span>How to rent</span>
-                            <img src="./assets/img/right-arrow.svg" alt="Right Arrow" class="right-arrow">
-                        </a>
-                    </li>
-                    <li class="guide-item">
-                        <img src="./assets/img/seller-icon.svg" alt="Seller Guides" class="icon">
-                        <h3 class="title">Seller Guides</h3>
-                        <a href="#!" class="link">
-                            <span>How to sell</span>
-                            <img src="./assets/img/right-arrow.svg" alt="Right Arrow" class="right-arrow">
-                        </a>
-                    </li>
-                </ul>
+                <div class="info">
+                  <img src="./assets/img/bed.svg" alt="" class="icon" />
+                  <span class="label">5 Beds</span>
 
-                <!-- Guide CTA -->
-                <div class="guide-cta">
-                    <a href="#!" class="btn">Sell Full Guidelines</a>
+                  <img src="./assets/img/both.svg" alt="" class="icon" />
+                  <span class="label">2 both</span>
+
+                  <img src="./assets/img/sqft.svg" alt="" class="icon" />
+                  <span class="label">2000 Sqft</span>
                 </div>
+              </div>
             </div>
-        </div>
 
-        <!-- Featured -->
-        <div class="featured" id="features">
-            <div class="content">
-                <header>
-                    <h2 class="sub-title">Featured Properties</h2>
-                    <div class="row">
-                        <p class="desc">Everything you need to know when you're looking</p>
-                        <a href="" class="link">
-                            <span>View All Properties</span>
-                            <img src="./assets/img/right-arrow.svg" alt="Right arrow" class="arrow"></a>
-                    </div>
-                </header>
+            <!-- Featured Item 2 -->
+            <div class="item" data-reveal style="--reveal-delay: 160ms">
+              <a href="#!"
+                ><img
+                  src="./assets/img/coucou-homestead.png"
+                  alt="CouCou Homestead"
+                  class="thumb"
+              /></a>
+              <div class="body">
+                <h3 class="title">
+                  <a href="#!" class="line-clamp">CouCou Homestead</a>
+                </h3>
+                <p class="desc line-clamp">
+                  8502 Preston Rd. Inglewood, Maine 98280
+                </p>
+                <div class="info">
+                  <img src="./assets/img/bed.svg" alt="" class="icon" />
+                  <span class="label">5 Beds</span>
 
-                <div class="list">
-                    <!-- Featured Item 1 -->
-                    <div class="item">
-                        <a href="#!"><img src="./assets/img/niko-apartment.png" alt="Nikko Apartments"
-                                class="thumb"></a>
-                        <div class="body">
-                            <h3 class="title"><a href="#!" class="line-clamp">Nikko Apartments</a></h3>
-                            <p class="desc line-clamp">8502 Preston Rd. Inglewood, Maine 98280</p>
-                            <div class="info">
-                                <img src="./assets/img/bed.svg" alt="" class="icon">
-                                <span class="label">5 Beds</span>
+                  <img src="./assets/img/both.svg" alt="" class="icon" />
+                  <span class="label">2 both</span>
 
-                                <img src="./assets/img/both.svg" alt="" class="icon">
-                                <span class="label">2 both</span>
-
-                                <img src="./assets/img/sqft.svg" alt="" class="icon">
-                                <span class="label">2000 Sqft</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Featured Item 2 -->
-                    <div class="item">
-                        <a href="#!"><img src="./assets/img/coucou-homestead.png" alt="CouCou Homestead"
-                                class="thumb"></a>
-                        <div class="body">
-                            <h3 class="title"><a href="#!" class="line-clamp">CouCou Homestead</a></h3>
-                            <p class="desc line-clamp">8502 Preston Rd. Inglewood, Maine 98280</p>
-                            <div class="info">
-                                <img src="./assets/img/bed.svg" alt="" class="icon">
-                                <span class="label">5 Beds</span>
-
-                                <img src="./assets/img/both.svg" alt="" class="icon">
-                                <span class="label">2 both</span>
-
-                                <img src="./assets/img/sqft.svg" alt="" class="icon">
-                                <span class="label">2000 Sqft</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Featured Item 3 -->
-                    <div class="item">
-                        <a href="#!"><img src="./assets/img/lavis-18-residence.png" alt="Lavis 18 Residence"
-                                class="thumb"></a>
-                        <div class="body">
-                            <h3 class="title"><a href="#!" class="line-clamp">Lavis 18 Residence</a></h3>
-                            <p class="desc ">8502 Preston Rd. Inglewood, Maine 98280</p>
-                            <div class="info">
-                                <img src="./assets/img/bed.svg" alt="" class="icon">
-                                <span class="label">5 Beds</span>
-
-                                <img src="./assets/img/both.svg" alt="" class="icon">
-                                <span class="label">2 both</span>
-
-                                <img src="./assets/img/sqft.svg" alt="" class="icon">
-                                <span id="resources" class="label">2000 Sqft</span>
-                            </div>
-                        </div>
-                    </div>
+                  <img src="./assets/img/sqft.svg" alt="" class="icon" />
+                  <span class="label">2000 Sqft</span>
                 </div>
+              </div>
             </div>
-        </div>
 
-        <!-- Stats -->
-        <div class="stats">
-            <div class="content">
+            <!-- Featured Item 3 -->
+            <div class="item" data-reveal style="--reveal-delay: 260ms">
+              <a href="#!"
+                ><img
+                  src="./assets/img/lavis-18-residence.png"
+                  alt="Lavis 18 Residence"
+                  class="thumb"
+              /></a>
+              <div class="body">
+                <h3 class="title">
+                  <a href="#!" class="line-clamp">Lavis 18 Residence</a>
+                </h3>
+                <p class="desc">8502 Preston Rd. Inglewood, Maine 98280</p>
+                <div class="info">
+                  <img src="./assets/img/bed.svg" alt="" class="icon" />
+                  <span class="label">5 Beds</span>
+
+                  <img src="./assets/img/both.svg" alt="" class="icon" />
+                  <span class="label">2 both</span>
+
+                  <img src="./assets/img/sqft.svg" alt="" class="icon" />
+                  <span id="resources" class="label">2000 Sqft</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="content">
+          <div class="row">
+            <div class="img-block" data-reveal="left">
+              <img
+                src="./assets/img/stats-main-img.png"
+                alt="You've found a neighborhood you love."
+                class="stats-image"
+              />
+              <!-- Trend -->
+              <div class="stats-trend">
                 <div class="row">
-                    <div class="img-block">
-                        <img src="./assets/img/stats-main-img.png" alt="You've found a neighborhood you love."
-                            class="stats-image">
-                        <!-- Trend -->
-                        <div class="stats-trend">
-                            <div class="row">
-                                <strong class="value">40,000+</strong>
-                                <img src="./assets/img/stats-trend-go-up.svg" alt="40.000+" class="icon">
-                            </div>
-                            <p class="desc">By avarage for 2 bedroom apments in San Francisco, CA</p>
-                            <div class="seperate"></div>
-                            <div class="avatar-block">
-                                <div class="avatar-group">
-                                    <img src="./assets/img/avatar-1.jpg" alt="" class="avatar">
-                                    <img src="./assets/img/avatar-2.jpg" alt="" class="avatar">
-                                </div>
-                                <div class="avatar-group">
-                                    <img src="./assets/img/avatar-3.jpg" alt="" class="avatar">
-                                    <img src="./assets/img/avatar-4.jpg" alt="" class="avatar">
-                                    <img src="./assets/img/avatar-5.jpg" alt="" class="avatar">
-                                    <div class="avatar no-avatar" style="background-color:#1F3BB1;">
-                                        <span>R</span>
-                                    </div>
-
-                                </div>
-                                <div class="avatar-group">
-                                    <div class="avatar no-avatar" style="background-color:#24D6D9;">
-                                        <span>FJ</span>
-                                    </div>
-                                    <img src="./assets/img/avatar-6.jpg" alt="" class="avatar">
-                                    <div class="avatar no-avatar" style="background-color:#F8C120;">
-                                        <span>S</span>
-                                    </div>
-                                </div>
-                                <div class="avatar-group">
-                                    <img src="./assets/img/avatar-7.jpg" alt="" class="avatar">
-                                    <img src="./assets/img/avatar-8.png" alt="" class="avatar">
-                                    <img src="./assets/img/avatar-9.png" alt="" class="avatar">
-                                    <div class="avatar no-avatar" style="background-color:#F97F6B;">
-                                        <span>JJ</span>
-                                    </div>
-                                </div>
-                                <div class="avatar-group">
-                                    <img src="./assets/img/avatar-10.png" alt="" class="avatar">
-                                    <div class="avatar no-avatar" style="background-color:#73A242;">
-                                        <span>QV</span>
-                                    </div>
-                                </div>
-                                <div class="avatar-group">
-                                    <img src="./assets/img/avatar-11.png" alt="" class="avatar">
-                                    <img src="./assets/img/avatar-12.png" alt="" class="avatar">
-                                </div>
-                                <div class="avatar-group">
-                                    <img src="./assets/img/avatar-13.png" alt="" class="avatar">
-                                    <div class="avatar no-avatar" style="background-color:#1F3BB0;;">
-                                        <span>IU</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="info">
-                        <h2 class="sub-title">You've found a neighborhood you love.</h2>
-                        <p class="desc">When you own a home, you're committing to living in one location for a while. In
-                            a
-                            recent Trulia survey, we found that five out of six respondents said finding the right
-                            neighborhood
-                        </p>
-                    </div>
+                  <strong class="value" data-count="40000" data-suffix="+"
+                    >40,000+</strong
+                  >
+                  <img
+                    src="./assets/img/stats-trend-go-up.svg"
+                    alt="40.000+"
+                    class="icon"
+                  />
                 </div>
-                <div class="row row-qty">
-                    <div class="qty-item" id="contact">
-                        <strong class="qty">2,500</strong>
-                        <p class="desc">Homes For Sale</p>
+                <p class="desc">
+                  By avarage for 2 bedroom apments in San Francisco, CA
+                </p>
+                <div class="seperate"></div>
+                <div class="avatar-block">
+                  <div class="avatar-group">
+                    <img
+                      src="./assets/img/avatar-1.jpg"
+                      alt=""
+                      class="avatar"
+                    />
+                    <img
+                      src="./assets/img/avatar-2.jpg"
+                      alt=""
+                      class="avatar"
+                    />
+                  </div>
+                  <div class="avatar-group">
+                    <img
+                      src="./assets/img/avatar-3.jpg"
+                      alt=""
+                      class="avatar"
+                    />
+                    <img
+                      src="./assets/img/avatar-4.jpg"
+                      alt=""
+                      class="avatar"
+                    />
+                    <img
+                      src="./assets/img/avatar-5.jpg"
+                      alt=""
+                      class="avatar"
+                    />
+                    <div
+                      class="avatar no-avatar"
+                      style="background-color: #1f3bb1"
+                    >
+                      <span>R</span>
                     </div>
-                    <div class="qty-item">
-                        <strong class="qty">5,000+</strong>
-                        <p class="desc">Homes Recently Sold</p>
+                  </div>
+                  <div class="avatar-group">
+                    <div
+                      class="avatar no-avatar"
+                      style="background-color: #24d6d9"
+                    >
+                      <span>FJ</span>
                     </div>
-                    <div class="qty-item">
-                        <strong class="qty">170+</strong>
-                        <p class="desc">Price Reduced</p>
+                    <img
+                      src="./assets/img/avatar-6.jpg"
+                      alt=""
+                      class="avatar"
+                    />
+                    <div
+                      class="avatar no-avatar"
+                      style="background-color: #f8c120"
+                    >
+                      <span>S</span>
                     </div>
+                  </div>
+                  <div class="avatar-group">
+                    <img
+                      src="./assets/img/avatar-7.jpg"
+                      alt=""
+                      class="avatar"
+                    />
+                    <img
+                      src="./assets/img/avatar-8.png"
+                      alt=""
+                      class="avatar"
+                    />
+                    <img
+                      src="./assets/img/avatar-9.png"
+                      alt=""
+                      class="avatar"
+                    />
+                    <div
+                      class="avatar no-avatar"
+                      style="background-color: #f97f6b"
+                    >
+                      <span>JJ</span>
+                    </div>
+                  </div>
+                  <div class="avatar-group">
+                    <img
+                      src="./assets/img/avatar-10.png"
+                      alt=""
+                      class="avatar"
+                    />
+                    <div
+                      class="avatar no-avatar"
+                      style="background-color: #73a242"
+                    >
+                      <span>QV</span>
+                    </div>
+                  </div>
+                  <div class="avatar-group">
+                    <img
+                      src="./assets/img/avatar-11.png"
+                      alt=""
+                      class="avatar"
+                    />
+                    <img
+                      src="./assets/img/avatar-12.png"
+                      alt=""
+                      class="avatar"
+                    />
+                  </div>
+                  <div class="avatar-group">
+                    <img
+                      src="./assets/img/avatar-13.png"
+                      alt=""
+                      class="avatar"
+                    />
+                    <div
+                      class="avatar no-avatar"
+                      style="background-color: #1f3bb0"
+                    >
+                      <span>IU</span>
+                    </div>
+                  </div>
                 </div>
+              </div>
             </div>
-        </div>
-
-        <!-- Supscription -->
-        <div class="subscription">
-            <div class="content">
-                <div class="body">
-                    <div class="info">
-                        <h2 class="sub-title line-clamp">Subscribe to our Newsletter!</h2>
-                        <p class="desc line-clamp" style="--line-camp: 3">Subscribe to our newsletter and stay updated.
-                        </p>
-                        <a href="#!" class="btn">Subscribe</a>
-                    </div>
-                    <img src="./assets/img/supscription-img.svg" alt="Subscribe to our Newsletter!" class="image">
-                </div>
+            <div class="info" data-reveal="right" style="--reveal-delay: 120ms">
+              <h2 class="sub-title">You've found a neighborhood you love.</h2>
+              <p class="desc">
+                When you own a home, you're committing to living in one location
+                for a while. In a recent Trulia survey, we found that five out
+                of six respondents said finding the right neighborhood
+              </p>
             </div>
+          </div>
+          <div class="row row-qty">
+            <div
+              class="qty-item"
+              id="contact"
+              data-reveal
+              style="--reveal-delay: 60ms"
+            >
+              <strong class="qty" data-count="2500">2,500</strong>
+              <p class="desc">Homes For Sale</p>
+            </div>
+            <div class="qty-item" data-reveal style="--reveal-delay: 160ms">
+              <strong class="qty" data-count="5000" data-suffix="+"
+                >5,000+</strong
+              >
+              <p class="desc">Homes Recently Sold</p>
+            </div>
+            <div class="qty-item" data-reveal style="--reveal-delay: 260ms">
+              <strong class="qty" data-count="170" data-suffix="+">170+</strong>
+              <p class="desc">Price Reduced</p>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <!-- Supscription -->
+      <div class="subscription">
+        <div class="content">
+          <div class="body" data-reveal>
+            <div class="info">
+              <h2 class="sub-title line-clamp">Subscribe to our Newsletter!</h2>
+              <p class="desc line-clamp" style="--line-camp: 3">
+                Subscribe to our newsletter and stay updated.
+              </p>
+              <a href="#!" class="btn">Subscribe</a>
+            </div>
+            <img
+              src="./assets/img/supscription-img.svg"
+              alt="Subscribe to our Newsletter!"
+              class="image"
+            />
+          </div>
+        </div>
+      </div>
     </main>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="content">
-            <!-- Footer Row 1 -->
-            <div class="row row-top">
-                <div class="col">
-                    <h3 class="heading">Product</h3>
-                    <ul class="list">
-                        <li class="list-item">
-                            <a href="#!">Listing</a>
-                        </li>
-                        <li class="list-item">
-                            <a href="#!">Property</a>
-                        </li>
-                        <li class="list-item">
-                            <a href="#!">Agents</a>
-                        </li>
-                        <li class="list-item">
-                            <a href="#!">Blog</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col">
-                    <h3 class="heading">Resources</h3>
-                    <ul class="list">
-                        <li class="list-item">
-                            <a href="#!">Our Homes</a>
-                        </li>
-                        <li class="list-item">
-                            <a href="#!">Member Stories</a>
-                        </li>
-                        <li class="list-item">
-                            <a href="#!">Video</a>
-                        </li>
-                        <li class="list-item">
-                            <a href="#!">Free trial</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col">
-                    <h3 class="heading">Company</h3>
-                    <ul class="list">
-                        <li class="list-item">
-                            <a href="#!">Patnerships</a>
-                        </li>
-                        <li class="list-item">
-                            <a href="#!">Terms of use</a>
-                        </li>
-                        <li class="list-item">
-                            <a href="#!#!">Privacy</a>
-                        </li>
-                        <li class="list-item">
-                            <a href="#!">Sitemap</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col">
-                    <h3 class="heading">Get in touch</h3>
-                    <p class="desc">You'll find your next home, in any style you prefer.</p>
-                    <div class="social">
-                        <a href="#!" class="social-link">
-                            <img src="./assets/img/facebook-icon.svg" alt="Facebook" class="icon">
-                        </a>
-                        <a href="#!" class="social-link">
-                            <img src="./assets/img/twitter-icon.svg" alt="Twitter" class="icon">
-                        </a>
-                        <a href="#!" class="social-link">
-                            <img src="./assets/img/linked-in-icon.svg" alt="Linkedin" class="icon">
-                        </a>
-                    </div>
-                </div>
+      <div class="content">
+        <!-- Footer Row 1 -->
+        <div class="row row-top">
+          <div class="col">
+            <h3 class="heading">Product</h3>
+            <ul class="list">
+              <li class="list-item">
+                <a href="#!">Listing</a>
+              </li>
+              <li class="list-item">
+                <a href="#!">Property</a>
+              </li>
+              <li class="list-item">
+                <a href="#!">Agents</a>
+              </li>
+              <li class="list-item">
+                <a href="#!">Blog</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3 class="heading">Resources</h3>
+            <ul class="list">
+              <li class="list-item">
+                <a href="#!">Our Homes</a>
+              </li>
+              <li class="list-item">
+                <a href="#!">Member Stories</a>
+              </li>
+              <li class="list-item">
+                <a href="#!">Video</a>
+              </li>
+              <li class="list-item">
+                <a href="#!">Free trial</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3 class="heading">Company</h3>
+            <ul class="list">
+              <li class="list-item">
+                <a href="#!">Patnerships</a>
+              </li>
+              <li class="list-item">
+                <a href="#!">Terms of use</a>
+              </li>
+              <li class="list-item">
+                <a href="#!#!">Privacy</a>
+              </li>
+              <li class="list-item">
+                <a href="#!">Sitemap</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3 class="heading">Get in touch</h3>
+            <p class="desc">
+              You'll find your next home, in any style you prefer.
+            </p>
+            <div class="social">
+              <a href="#!" class="social-link">
+                <img
+                  src="./assets/img/facebook-icon.svg"
+                  alt="Facebook"
+                  class="icon"
+                />
+              </a>
+              <a href="#!" class="social-link">
+                <img
+                  src="./assets/img/twitter-icon.svg"
+                  alt="Twitter"
+                  class="icon"
+                />
+              </a>
+              <a href="#!" class="social-link">
+                <img
+                  src="./assets/img/linked-in-icon.svg"
+                  alt="Linkedin"
+                  class="icon"
+                />
+              </a>
             </div>
-            <!-- Footer Row 2 -->
-            <div class="row  row-bottom">
-                <img src="./assets/img/besnik-logo.svg" alt="Besnik." class="logo">
-                <p class="copyright">Copyright 2020.com, All rights reserved.</p>
-            </div>
+          </div>
         </div>
+        <!-- Footer Row 2 -->
+        <div class="row row-bottom">
+          <img src="./assets/img/besnik-logo.svg" alt="Besnik." class="logo" />
+          <p class="copyright">Copyright 2020.com, All rights reserved.</p>
+        </div>
+      </div>
     </footer>
-    </main>
-</body>
 
+    <!-- Back to top -->
+    <button type="button" class="back-to-top" aria-label="Back to top">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <script src="./assets/js/main.js" defer></script>
+  </body>
 </html>
