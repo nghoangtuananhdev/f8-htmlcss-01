@@ -154,4 +154,213 @@
 
         countEls.forEach((el) => countObserver.observe(el));
     }
+
+    /* ---------------------------------------------------------
+       5. Auth Modal (Sign in / Sign up)
+       --------------------------------------------------------- */
+    const authModal = document.getElementById("auth-modal");
+    const authDialog = authModal ? authModal.querySelector(".auth-modal__dialog") : null;
+    const authTabs = authModal ? authModal.querySelectorAll("[data-auth-tab]") : [];
+    const authPanels = authModal ? authModal.querySelectorAll("[data-auth-panel]") : [];
+    const authOpeners = document.querySelectorAll("[data-auth-open]");
+    const FOCUSABLE_SELECTOR =
+        'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    let lastFocusedEl = null;
+
+    const getActivePanel = () =>
+        authModal ? authModal.querySelector(".auth-panel.is-active") : null;
+
+    const clearAuthMessage = (panel) => {
+        if (!panel) return;
+        const message = panel.querySelector(".auth-form__message");
+        if (!message) return;
+        message.textContent = "";
+        message.classList.remove("is-visible", "is-success", "is-error");
+    };
+
+    const setAuthTab = (mode, { moveFocus = false } = {}) => {
+        if (!authModal) return;
+        const nextTab = authModal.querySelector(`[data-auth-tab="${mode}"]`);
+        const nextPanel = authModal.querySelector(`[data-auth-panel="${mode}"]`);
+        if (!nextTab || !nextPanel) return;
+
+        authTabs.forEach((tab) => {
+            const isActive = tab === nextTab;
+            tab.classList.toggle("is-active", isActive);
+            tab.setAttribute("aria-selected", String(isActive));
+            tab.tabIndex = isActive ? 0 : -1;
+        });
+
+        authPanels.forEach((panel) => {
+            const isActive = panel === nextPanel;
+            panel.classList.toggle("is-active", isActive);
+            panel.hidden = !isActive;
+            if (!isActive) clearAuthMessage(panel);
+        });
+
+        const titleId = nextPanel.querySelector(".auth-modal__title")?.id;
+        if (authDialog && titleId) {
+            authDialog.setAttribute("aria-labelledby", titleId);
+        }
+
+        if (moveFocus) nextTab.focus();
+    };
+
+    const getFocusableInDialog = () => {
+        if (!authDialog) return [];
+        return Array.from(authDialog.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+            (el) => el.offsetParent !== null
+        );
+    };
+
+    const openAuthModal = (mode, trigger) => {
+        if (!authModal || !authDialog) return;
+
+        if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
+            setDrawerState(false);
+        }
+
+        lastFocusedEl = trigger || document.activeElement;
+        setAuthTab(mode || "signin");
+        authModal.classList.add("is-open");
+        authModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+
+        window.requestAnimationFrame(() => {
+            const panel = getActivePanel();
+            const firstInput = panel ? panel.querySelector("input") : null;
+            (firstInput || authDialog).focus();
+        });
+    };
+
+    const closeAuthModal = () => {
+        if (!authModal || !authModal.classList.contains("is-open")) return;
+        authModal.classList.remove("is-open");
+        authModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+
+        if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+            lastFocusedEl.focus();
+        }
+        lastFocusedEl = null;
+    };
+
+    if (authModal && authDialog) {
+        authOpeners.forEach((opener) => {
+            opener.addEventListener("click", (event) => {
+                event.preventDefault();
+                openAuthModal(opener.dataset.authOpen, opener);
+            });
+        });
+
+        authModal.querySelectorAll("[data-auth-close]").forEach((el) => {
+            el.addEventListener("click", closeAuthModal);
+        });
+
+        authTabs.forEach((tab) => {
+            tab.addEventListener("click", () => setAuthTab(tab.dataset.authTab));
+        });
+
+        authModal.querySelectorAll("[data-auth-switch]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                setAuthTab(btn.dataset.authSwitch);
+                const panel = getActivePanel();
+                const firstInput = panel ? panel.querySelector("input") : null;
+                if (firstInput) firstInput.focus();
+            });
+        });
+
+        // Arrow-key navigation between tabs
+        authTabs.forEach((tab, index) => {
+            tab.addEventListener("keydown", (event) => {
+                if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                event.preventDefault();
+                const dir = event.key === "ArrowRight" ? 1 : -1;
+                const nextTab = authTabs[(index + dir + authTabs.length) % authTabs.length];
+                setAuthTab(nextTab.dataset.authTab, { moveFocus: true });
+            });
+        });
+
+        // Password visibility toggles
+        authModal.querySelectorAll("[data-password-toggle]").forEach((toggle) => {
+            toggle.addEventListener("click", () => {
+                const input = toggle.closest(".auth-password")?.querySelector("input");
+                if (!input) return;
+                const show = input.type === "password";
+                input.type = show ? "text" : "password";
+                toggle.textContent = show ? "Hide" : "Show";
+                toggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
+                toggle.setAttribute("aria-pressed", String(show));
+            });
+        });
+
+        // Fake submit handling for the static demo
+        authModal.querySelectorAll("[data-auth-form]").forEach((form) => {
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                const panel = form.closest(".auth-panel");
+                const message = form.querySelector(".auth-form__message");
+                const mode = form.dataset.authForm;
+                if (!message) return;
+
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+
+                message.textContent =
+                    mode === "signup"
+                        ? "Account created successfully! You can now sign in."
+                        : "Signed in successfully. Welcome back!";
+                message.classList.remove("is-error");
+                message.classList.add("is-visible", "is-success");
+
+                form.reset();
+                form.querySelectorAll("[data-password-toggle]").forEach((toggle) => {
+                    const input = toggle.closest(".auth-password")?.querySelector("input");
+                    if (input) input.type = "password";
+                    toggle.textContent = "Show";
+                    toggle.setAttribute("aria-label", "Show password");
+                    toggle.setAttribute("aria-pressed", "false");
+                });
+                if (panel && mode === "signup") {
+                    // keep message visible until user switches tabs
+                }
+            });
+
+            form.addEventListener("input", () => {
+                clearAuthMessage(form.closest(".auth-panel"));
+            });
+        });
+
+        // Escape to close & Tab focus trap
+        document.addEventListener("keydown", (event) => {
+            if (!authModal.classList.contains("is-open")) return;
+
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeAuthModal();
+                return;
+            }
+
+            if (event.key === "Tab") {
+                const focusable = getFocusableInDialog();
+                if (focusable.length === 0) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                } else if (!authDialog.contains(document.activeElement)) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+    }
 })();

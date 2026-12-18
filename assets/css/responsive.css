@@ -649,6 +649,26 @@ body {
         gap: 18px;
         margin-top: 48px;
     }
+
+    /* Auth Modal */
+    .auth-modal {
+        padding: 16px;
+    }
+
+    .auth-modal__dialog {
+        padding: 54px 22px 24px;
+        border-radius: 16px;
+        max-height: calc(100vh - 32px);
+    }
+
+    .auth-modal__close {
+        top: 12px;
+        right: 12px;
+    }
+
+    .auth-modal__title {
+        font-size: 2.1rem;
+    }
 }
 
 /* =========================================================

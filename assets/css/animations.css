@@ -203,14 +203,7 @@
     z-index: 2;
 }
 
-/* Subscription phone subtle hover */
-.subscription .content .body .image {
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.subscription .content .body:hover .image {
-    transform: translateY(-6px);
-}
+/* Subscription phone stays static on hover */
 
 /* Footer links & social buttons */
 .footer .row-top .list .list-item a {

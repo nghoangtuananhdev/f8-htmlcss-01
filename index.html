@@ -142,8 +142,15 @@
           </ul>
           <!-- Action -->
           <div class="actions">
-            <a href="#!" class="action-link">Sign in</a>
-            <a href="#!" class="btn actions-btn">Sign up</a>
+            <a href="#!" class="action-link" data-auth-open="signin"
+              >Sign in</a
+            >
+            <a
+              href="#!"
+              class="btn actions-btn"
+              data-auth-open="signup"
+              >Sign up</a
+            >
           </div>
         </nav>
       </div>
@@ -190,8 +197,8 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="mobile-drawer__actions">
-        <a href="#!" class="action-link">Sign in</a>
-        <a href="#!" class="btn">Sign up</a>
+        <a href="#!" class="action-link" data-auth-open="signin">Sign in</a>
+        <a href="#!" class="btn" data-auth-open="signup">Sign up</a>
       </div>
     </aside>
 
@@ -751,6 +758,239 @@
         </div>
       </div>
     </footer>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="auth-modal" aria-hidden="true">
+      <div class="auth-modal__overlay" data-auth-close></div>
+      <div
+        class="auth-modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-title-signin"
+        tabindex="-1"
+      >
+        <button
+          type="button"
+          class="auth-modal__close"
+          aria-label="Close authentication dialog"
+          data-auth-close
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div
+          class="auth-modal__tabs"
+          role="tablist"
+          aria-label="Authentication"
+        >
+          <button
+            type="button"
+            class="auth-tab is-active"
+            id="auth-tab-signin"
+            role="tab"
+            aria-selected="true"
+            aria-controls="auth-panel-signin"
+            data-auth-tab="signin"
+          >
+            Sign in
+          </button>
+          <button
+            type="button"
+            class="auth-tab"
+            id="auth-tab-signup"
+            role="tab"
+            aria-selected="false"
+            aria-controls="auth-panel-signup"
+            tabindex="-1"
+            data-auth-tab="signup"
+          >
+            Sign up
+          </button>
+        </div>
+
+        <!-- Sign in panel -->
+        <div
+          class="auth-panel is-active"
+          id="auth-panel-signin"
+          role="tabpanel"
+          aria-labelledby="auth-tab-signin"
+          data-auth-panel="signin"
+        >
+          <h2 class="auth-modal__title" id="auth-title-signin">
+            Welcome back
+          </h2>
+          <p class="auth-modal__desc">
+            Sign in to continue exploring your favorite homes.
+          </p>
+
+          <form class="auth-form" data-auth-form="signin">
+            <div class="auth-field">
+              <label class="auth-field__label" for="signin-email"
+                >Email address</label
+              >
+              <input
+                type="email"
+                id="signin-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="auth-field">
+              <label class="auth-field__label" for="signin-password"
+                >Password</label
+              >
+              <div class="auth-password">
+                <input
+                  type="password"
+                  id="signin-password"
+                  name="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  minlength="6"
+                  required
+                />
+                <button
+                  type="button"
+                  class="auth-password__toggle"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                  data-password-toggle
+                >
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-form__row">
+              <label class="auth-check">
+                <input type="checkbox" name="remember" />
+                <span>Remember me</span>
+              </label>
+              <a href="#!" class="auth-link">Forgot password?</a>
+            </div>
+
+            <p class="auth-form__message" role="status" aria-live="polite"></p>
+
+            <button type="submit" class="btn auth-submit">Sign in</button>
+          </form>
+
+          <p class="auth-modal__foot">
+            Don't have an account?
+            <button
+              type="button"
+              class="auth-link auth-link--btn"
+              data-auth-switch="signup"
+            >
+              Sign up
+            </button>
+          </p>
+        </div>
+
+        <!-- Sign up panel -->
+        <div
+          class="auth-panel"
+          id="auth-panel-signup"
+          role="tabpanel"
+          aria-labelledby="auth-tab-signup"
+          data-auth-panel="signup"
+          hidden
+        >
+          <h2 class="auth-modal__title" id="auth-title-signup">
+            Create your account
+          </h2>
+          <p class="auth-modal__desc">
+            Join Besnik to get the best real estate deals first.
+          </p>
+
+          <form class="auth-form" data-auth-form="signup">
+            <div class="auth-field">
+              <label class="auth-field__label" for="signup-name"
+                >Full name</label
+              >
+              <input
+                type="text"
+                id="signup-name"
+                name="name"
+                placeholder="John Doe"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="auth-field">
+              <label class="auth-field__label" for="signup-email"
+                >Email address</label
+              >
+              <input
+                type="email"
+                id="signup-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="auth-field">
+              <label class="auth-field__label" for="signup-password"
+                >Password</label
+              >
+              <div class="auth-password">
+                <input
+                  type="password"
+                  id="signup-password"
+                  name="password"
+                  placeholder="At least 6 characters"
+                  autocomplete="new-password"
+                  minlength="6"
+                  required
+                />
+                <button
+                  type="button"
+                  class="auth-password__toggle"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                  data-password-toggle
+                >
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <p class="auth-form__message" role="status" aria-live="polite"></p>
+
+            <button type="submit" class="btn auth-submit">Sign up</button>
+          </form>
+
+          <p class="auth-modal__foot">
+            Already have an account?
+            <button
+              type="button"
+              class="auth-link auth-link--btn"
+              data-auth-switch="signin"
+            >
+              Sign in
+            </button>
+          </p>
+        </div>
+      </div>
+    </div>
 
     <!-- Back to top -->
     <button type="button" class="back-to-top" aria-label="Back to top">
