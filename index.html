@@ -384,11 +384,20 @@
             <!-- Featured Item 1 -->
             <div class="item" data-reveal style="--reveal-delay: 60ms">
               <a href="#!"
-                ><img
-                  src="./assets/img/niko-apartment.png"
-                  alt="Nikko Apartments"
-                  class="thumb"
-              /></a>
+                ><picture
+                  ><source
+                    type="image/webp"
+                    srcset="./assets/img/responsive/niko-apartment-350.webp 350w"
+                    sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 991px) calc(50vw - 36px), 350px"
+                  /><img
+                    src="./assets/img/niko-apartment.png"
+                    alt="Nikko Apartments"
+                    class="thumb"
+                    width="350"
+                    height="227"
+                    loading="lazy"
+                    decoding="async" /></picture
+              ></a>
               <div class="body">
                 <h3 class="title">
                   <a href="#!" class="line-clamp">Nikko Apartments</a>
@@ -397,14 +406,20 @@
                   8502 Preston Rd. Inglewood, Maine 98280
                 </p>
                 <div class="info">
-                  <img src="./assets/img/bed.svg" alt="" class="icon" />
-                  <span class="label">5 Beds</span>
+                  <span class="info-item">
+                    <img src="./assets/img/bed.svg" alt="" class="icon" />
+                    <span class="label">5 Beds</span>
+                  </span>
 
-                  <img src="./assets/img/both.svg" alt="" class="icon" />
-                  <span class="label">2 both</span>
+                  <span class="info-item">
+                    <img src="./assets/img/both.svg" alt="" class="icon" />
+                    <span class="label">2 both</span>
+                  </span>
 
-                  <img src="./assets/img/sqft.svg" alt="" class="icon" />
-                  <span class="label">2000 Sqft</span>
+                  <span class="info-item">
+                    <img src="./assets/img/sqft.svg" alt="" class="icon" />
+                    <span class="label">2000 Sqft</span>
+                  </span>
                 </div>
               </div>
             </div>
@@ -412,11 +427,20 @@
             <!-- Featured Item 2 -->
             <div class="item" data-reveal style="--reveal-delay: 160ms">
               <a href="#!"
-                ><img
-                  src="./assets/img/coucou-homestead.png"
-                  alt="CouCou Homestead"
-                  class="thumb"
-              /></a>
+                ><picture
+                  ><source
+                    type="image/webp"
+                    srcset="./assets/img/responsive/coucou-homestead-350.webp 350w"
+                    sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 991px) calc(50vw - 36px), 350px"
+                  /><img
+                    src="./assets/img/coucou-homestead.png"
+                    alt="CouCou Homestead"
+                    class="thumb"
+                    width="350"
+                    height="227"
+                    loading="lazy"
+                    decoding="async" /></picture
+              ></a>
               <div class="body">
                 <h3 class="title">
                   <a href="#!" class="line-clamp">CouCou Homestead</a>
@@ -425,14 +449,20 @@
                   8502 Preston Rd. Inglewood, Maine 98280
                 </p>
                 <div class="info">
-                  <img src="./assets/img/bed.svg" alt="" class="icon" />
-                  <span class="label">5 Beds</span>
+                  <span class="info-item">
+                    <img src="./assets/img/bed.svg" alt="" class="icon" />
+                    <span class="label">5 Beds</span>
+                  </span>
 
-                  <img src="./assets/img/both.svg" alt="" class="icon" />
-                  <span class="label">2 both</span>
+                  <span class="info-item">
+                    <img src="./assets/img/both.svg" alt="" class="icon" />
+                    <span class="label">2 both</span>
+                  </span>
 
-                  <img src="./assets/img/sqft.svg" alt="" class="icon" />
-                  <span class="label">2000 Sqft</span>
+                  <span class="info-item">
+                    <img src="./assets/img/sqft.svg" alt="" class="icon" />
+                    <span class="label">2000 Sqft</span>
+                  </span>
                 </div>
               </div>
             </div>
@@ -440,25 +470,40 @@
             <!-- Featured Item 3 -->
             <div class="item" data-reveal style="--reveal-delay: 260ms">
               <a href="#!"
-                ><img
-                  src="./assets/img/lavis-18-residence.png"
-                  alt="Lavis 18 Residence"
-                  class="thumb"
-              /></a>
+                ><picture
+                  ><source
+                    type="image/webp"
+                    srcset="./assets/img/responsive/lavis-18-residence-350.webp 350w"
+                    sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 991px) calc(50vw - 36px), 350px"
+                  /><img
+                    src="./assets/img/lavis-18-residence.png"
+                    alt="Lavis 18 Residence"
+                    class="thumb"
+                    width="350"
+                    height="227"
+                    loading="lazy"
+                    decoding="async" /></picture
+              ></a>
               <div class="body">
                 <h3 class="title">
                   <a href="#!" class="line-clamp">Lavis 18 Residence</a>
                 </h3>
                 <p class="desc">8502 Preston Rd. Inglewood, Maine 98280</p>
                 <div class="info">
-                  <img src="./assets/img/bed.svg" alt="" class="icon" />
-                  <span class="label">5 Beds</span>
+                  <span class="info-item">
+                    <img src="./assets/img/bed.svg" alt="" class="icon" />
+                    <span class="label">5 Beds</span>
+                  </span>
 
-                  <img src="./assets/img/both.svg" alt="" class="icon" />
-                  <span class="label">2 both</span>
+                  <span class="info-item">
+                    <img src="./assets/img/both.svg" alt="" class="icon" />
+                    <span class="label">2 both</span>
+                  </span>
 
-                  <img src="./assets/img/sqft.svg" alt="" class="icon" />
-                  <span id="resources" class="label">2000 Sqft</span>
+                  <span class="info-item">
+                    <img src="./assets/img/sqft.svg" alt="" class="icon" />
+                    <span id="resources" class="label">2000 Sqft</span>
+                  </span>
                 </div>
               </div>
             </div>
@@ -471,11 +516,32 @@
         <div class="content">
           <div class="row">
             <div class="img-block" data-reveal="left">
-              <img
-                src="./assets/img/stats-main-img.png"
-                alt="You've found a neighborhood you love."
-                class="stats-image"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="
+                    ./assets/img/responsive/stats-main-img-400.webp   400w,
+                    ./assets/img/responsive/stats-main-img-640.webp   640w,
+                    ./assets/img/responsive/stats-main-img-800.webp   800w,
+                    ./assets/img/responsive/stats-main-img-1040.webp 1040w
+                  "
+                  sizes="(max-width: 767px) calc(100vw - 32px), 400px"
+                />
+                <img
+                  src="./assets/img/responsive/stats-main-img-400.jpg"
+                  srcset="
+                    ./assets/img/responsive/stats-main-img-400.jpg 400w,
+                    ./assets/img/responsive/stats-main-img-800.jpg 800w
+                  "
+                  sizes="(max-width: 767px) calc(100vw - 32px), 400px"
+                  alt="You've found a neighborhood you love."
+                  class="stats-image"
+                  width="400"
+                  height="460"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <!-- Trend -->
               <div class="stats-trend">
                 <div class="row">
@@ -494,33 +560,103 @@
                 <div class="seperate"></div>
                 <div class="avatar-block">
                   <div class="avatar-group">
-                    <img
-                      src="./assets/img/avatar-1.jpg"
-                      alt=""
-                      class="avatar"
-                    />
-                    <img
-                      src="./assets/img/avatar-2.jpg"
-                      alt=""
-                      class="avatar"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="
+                          ./assets/img/responsive/avatar-1-32.webp 1x,
+                          ./assets/img/responsive/avatar-1-48.webp 2x,
+                          ./assets/img/responsive/avatar-1-64.webp 3x
+                        "
+                      />
+                      <img
+                        src="./assets/img/responsive/avatar-1-48.jpg"
+                        alt=""
+                        class="avatar"
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="
+                          ./assets/img/responsive/avatar-2-32.webp 1x,
+                          ./assets/img/responsive/avatar-2-48.webp 2x,
+                          ./assets/img/responsive/avatar-2-64.webp 3x
+                        "
+                      />
+                      <img
+                        src="./assets/img/responsive/avatar-2-48.jpg"
+                        alt=""
+                        class="avatar"
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
                   </div>
                   <div class="avatar-group">
-                    <img
-                      src="./assets/img/avatar-3.jpg"
-                      alt=""
-                      class="avatar"
-                    />
-                    <img
-                      src="./assets/img/avatar-4.jpg"
-                      alt=""
-                      class="avatar"
-                    />
-                    <img
-                      src="./assets/img/avatar-5.jpg"
-                      alt=""
-                      class="avatar"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="
+                          ./assets/img/responsive/avatar-3-32.webp 1x,
+                          ./assets/img/responsive/avatar-3-48.webp 2x,
+                          ./assets/img/responsive/avatar-3-64.webp 3x
+                        "
+                      />
+                      <img
+                        src="./assets/img/responsive/avatar-3-48.jpg"
+                        alt=""
+                        class="avatar"
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="
+                          ./assets/img/responsive/avatar-4-32.webp 1x,
+                          ./assets/img/responsive/avatar-4-48.webp 2x,
+                          ./assets/img/responsive/avatar-4-64.webp 3x
+                        "
+                      />
+                      <img
+                        src="./assets/img/responsive/avatar-4-48.jpg"
+                        alt=""
+                        class="avatar"
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="
+                          ./assets/img/responsive/avatar-5-32.webp 1x,
+                          ./assets/img/responsive/avatar-5-48.webp 2x,
+                          ./assets/img/responsive/avatar-5-64.webp 3x
+                        "
+                      />
+                      <img
+                        src="./assets/img/responsive/avatar-5-48.jpg"
+                        alt=""
+                        class="avatar"
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
                     <div
                       class="avatar no-avatar"
                       style="background-color: #1f3bb1"
@@ -535,11 +671,25 @@
                     >
                       <span>FJ</span>
                     </div>
-                    <img
-                      src="./assets/img/avatar-6.jpg"
-                      alt=""
-                      class="avatar"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="
+                          ./assets/img/responsive/avatar-6-32.webp 1x,
+                          ./assets/img/responsive/avatar-6-48.webp 2x,
+                          ./assets/img/responsive/avatar-6-64.webp 3x
+                        "
+                      />
+                      <img
+                        src="./assets/img/responsive/avatar-6-48.jpg"
+                        alt=""
+                        class="avatar"
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
                     <div
                       class="avatar no-avatar"
                       style="background-color: #f8c120"
@@ -548,21 +698,63 @@
                     </div>
                   </div>
                   <div class="avatar-group">
-                    <img
-                      src="./assets/img/avatar-7.jpg"
-                      alt=""
-                      class="avatar"
-                    />
-                    <img
-                      src="./assets/img/avatar-8.png"
-                      alt=""
-                      class="avatar"
-                    />
-                    <img
-                      src="./assets/img/avatar-9.png"
-                      alt=""
-                      class="avatar"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="
+                          ./assets/img/responsive/avatar-7-32.webp 1x,
+                          ./assets/img/responsive/avatar-7-48.webp 2x,
+                          ./assets/img/responsive/avatar-7-64.webp 3x
+                        "
+                      />
+                      <img
+                        src="./assets/img/responsive/avatar-7-48.jpg"
+                        alt=""
+                        class="avatar"
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="
+                          ./assets/img/responsive/avatar-8-32.webp 1x,
+                          ./assets/img/responsive/avatar-8-48.webp 2x,
+                          ./assets/img/responsive/avatar-8-64.webp 3x
+                        "
+                      />
+                      <img
+                        src="./assets/img/responsive/avatar-8-48.jpg"
+                        alt=""
+                        class="avatar"
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="
+                          ./assets/img/responsive/avatar-9-32.webp 1x,
+                          ./assets/img/responsive/avatar-9-48.webp 2x,
+                          ./assets/img/responsive/avatar-9-64.webp 3x
+                        "
+                      />
+                      <img
+                        src="./assets/img/responsive/avatar-9-48.jpg"
+                        alt=""
+                        class="avatar"
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
                     <div
                       class="avatar no-avatar"
                       style="background-color: #f97f6b"
@@ -571,11 +763,25 @@
                     </div>
                   </div>
                   <div class="avatar-group">
-                    <img
-                      src="./assets/img/avatar-10.png"
-                      alt=""
-                      class="avatar"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="
+                          ./assets/img/responsive/avatar-10-32.webp 1x,
+                          ./assets/img/responsive/avatar-10-48.webp 2x,
+                          ./assets/img/responsive/avatar-10-64.webp 3x
+                        "
+                      />
+                      <img
+                        src="./assets/img/responsive/avatar-10-48.jpg"
+                        alt=""
+                        class="avatar"
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
                     <div
                       class="avatar no-avatar"
                       style="background-color: #73a242"
@@ -584,23 +790,65 @@
                     </div>
                   </div>
                   <div class="avatar-group">
-                    <img
-                      src="./assets/img/avatar-11.png"
-                      alt=""
-                      class="avatar"
-                    />
-                    <img
-                      src="./assets/img/avatar-12.png"
-                      alt=""
-                      class="avatar"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="
+                          ./assets/img/responsive/avatar-11-32.webp 1x,
+                          ./assets/img/responsive/avatar-11-48.webp 2x,
+                          ./assets/img/responsive/avatar-11-64.webp 3x
+                        "
+                      />
+                      <img
+                        src="./assets/img/responsive/avatar-11-48.jpg"
+                        alt=""
+                        class="avatar"
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="
+                          ./assets/img/responsive/avatar-12-32.webp 1x,
+                          ./assets/img/responsive/avatar-12-48.webp 2x,
+                          ./assets/img/responsive/avatar-12-64.webp 3x
+                        "
+                      />
+                      <img
+                        src="./assets/img/responsive/avatar-12-48.jpg"
+                        alt=""
+                        class="avatar"
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
                   </div>
                   <div class="avatar-group">
-                    <img
-                      src="./assets/img/avatar-13.png"
-                      alt=""
-                      class="avatar"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="
+                          ./assets/img/responsive/avatar-13-32.webp 1x,
+                          ./assets/img/responsive/avatar-13-48.webp 2x,
+                          ./assets/img/responsive/avatar-13-64.webp 3x
+                        "
+                      />
+                      <img
+                        src="./assets/img/responsive/avatar-13-48.jpg"
+                        alt=""
+                        class="avatar"
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
                     <div
                       class="avatar no-avatar"
                       style="background-color: #1f3bb0"

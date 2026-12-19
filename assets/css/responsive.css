@@ -9,6 +9,19 @@ body {
     overflow-x: clip;
 }
 
+/* Preserve overlapping avatar stack when wrapped in <picture> */
+.stats .stats-trend .avatar-group > picture {
+    display: contents;
+}
+
+.stats .stats-trend .avatar-group > picture:not(:first-child) .avatar {
+    margin-left: -3px;
+}
+
+.stats .stats-trend .avatar-group > picture:first-child .avatar {
+    margin-left: 0;
+}
+
 .fixed-header {
     z-index: 100;
 }
@@ -35,13 +48,7 @@ body {
     }
 
     .featured .item .info {
-        flex-wrap: wrap;
         gap: 10px 14px;
-    }
-
-    .featured .item .info .icon:nth-of-type(2),
-    .featured .item .info .icon:last-of-type {
-        margin-left: 8px;
     }
 
     .stats .content {
@@ -542,11 +549,6 @@ body {
 
     .featured .item .info {
         gap: 10px 8px;
-    }
-
-    .featured .item .info .icon:nth-of-type(2),
-    .featured .item .info .icon:last-of-type {
-        margin-left: 12px;
     }
 
     /* Stats */

@@ -385,20 +385,17 @@ a {
 
 .featured .item .info {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 10px 22px;
     margin-top: 21px;
 }
 
-.featured .item .info .label:first-of-type, .featured .item .info .label:last-of-type {
-    margin-left: 8px;
-}
-
-.featured .item .info .icon:nth-of-type(2) {
-    margin-left: 22.7px;
-}
-
-.featured .item .info .icon:last-of-type {
-    margin-left: 22px;
+.featured .item .info .info-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
 }
 
 /* Stats */
